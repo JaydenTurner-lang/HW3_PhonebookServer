@@ -19,7 +19,7 @@ phoneBook[9] = {name: "Liza", phone: "860-400-8781"};
 
 // server call back function
 const myserver = http.createServer(function(req,res){
-	let urlObj = url.parse(req.url,"true");
+	let urlObj = url.parse(req.url, true);
 	let pathname = urlObj.pathname;
 	console.log(pathname);
 	//routing depending on pathname
@@ -39,9 +39,34 @@ const myserver = http.createServer(function(req,res){
 });
 
 // start the server
-myserver.listen(80);
+myserver.listen(80, () => {
+    console.log("Server running at http://localhost/");
+});
 
+function displayall(res) {
+    res.writeHead(200, {"Content-Type":"application/json"});
+    res.write(JSON.stringify(phoneBook));
+    res.end();
+}
 
+function search(res, queryObj) {
+    if (!queryObj || !queryObj.name) {
+        res.writeHead(400, {"Content-Type":"text/plain"});
+        res.end("Query missing or incorrect");
+        return;
+    }
+
+    let nameToFind = queryObj.name.toLowerCase();
+    let entry = phoneBook.find(e => e.name.toLowerCase() === nameToFind);
+
+    if (entry) {
+        res.writeHead(200, {"Content-Type":"application/json"});
+        res.end(JSON.stringify(entry));
+    } else {
+        res.writeHead(200, {"Content-Type":"text/plain"});
+        res.end("Name not in phonebook");
+    }
+}
 
 
 
