@@ -1,0 +1,4 @@
+Worked alone on Homework 3.
+
+Used class notes, lecture slides, and in-class examples.
+Also referred to the Node.js documentation on fs and http modules.

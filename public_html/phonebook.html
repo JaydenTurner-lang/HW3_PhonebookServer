@@ -1,12 +1,28 @@
+<!DOCTYPE html>
 <html>
-    <head>
-    </head>
-        <body>
-            <p><b>Search by name</b></p>
-            <input type="text" id="sname"><br><br>
-            <button id="search">Search</button> <br><br>
-            <p><b>Results</b></p><br> 
-            <p id="resultsP"></p>
-            <script src="js/phonebook.js"></script>
-        </body>
+<head>
+  <meta charset="UTF-8">
+  <title>Phonebook</title>
+</head>
+<body>
+
+  <h1>Phonebook</h1>
+
+  <!-- Search Section -->
+  <h3>Search by Name</h3>
+  <input type="text" id="sname" placeholder="Enter a name">
+  <button id="searchBtn">Search</button>
+
+  <!-- Display All Section -->
+  <h3>Or Display All Entries</h3>
+  <button id="displayAllBtn">Display All</button>
+
+  <h3>Results</h3>
+  <div id="results"></div>
+
+  <p><a href="index.html">Back to Home</a></p>
+
+  <script src="js/phonebook.js"></script>
+</body>
 </html>
+

@@ -1,0 +1,12 @@
+Q1: ".." means go up one directory in a file path. 
+     "-R" means recursive, so it copies folders and all their contents.
+
+Q2: fs.readFile() reads the contents of a file from the disk 
+     and gives the data to your program through a callback function.
+
+Q3: Content-Type tells the browser what kind of file is being sent 
+     (for example, text/html, text/css, or image/png) 
+     so it knows how to display or handle it.
+
+Q4: If a requested file is not found, the server should return 
+     a 404 error with a "File not found" message to the browser.

@@ -1,38 +1,51 @@
+// SEARCH BUTTON CLICK
+document.getElementById("searchBtn").addEventListener("click", async function() {
+    const name = document.getElementById("sname").value.trim();
+    const resultsDiv = document.getElementById("results");
 
-// a function that will convert an object into a URL query string format
-// not used in this script
-function queryObjectToString(query) {
-    // get the properties in the query object
-    // for {message:"Hi I am sending an AJAX request", name: "Sahar"};
-    // properties will be ["message", "name" ]
-    let properties = Object.keys(query);
-    // create a string int the format "propert=value" for each property in query
-    // arrOfQuesryStrings will be ["message=Hi I am sending an AJAX request", "name=Sahar"]
-    let arrOfQuesryStrings = properties.map(prop => prop+"="+query[prop]);
-    //combine the strings in arrOfQuesryStrings wuth &
-    // return value will be "message=Hi I am sending an AJAX request&name=Sahar"
-    return(arrOfQuesryStrings.join('&'));
- }
+    if (!name) {
+        resultsDiv.textContent = "Please enter a name.";
+        return;
+    }
 
+    resultsDiv.textContent = "Searching...";
 
- // attach click event handler to sendAJAX push button
-document.getElementById("search").addEventListener("click",sendAJAX);
+    try {
+        const response = await fetch(`/search?name=${encodeURIComponent(name)}`);
+        const contentType = response.headers.get("content-type");
 
-// get the interface elements that will be used
-let textBox = document.getElementById("sname");
-let resultsPar = document.getElementById("resultsP");
+        if (contentType && contentType.includes("application/json")) {
+            const data = await response.json();
+            resultsDiv.innerHTML = `<strong>${data.name}</strong>: ${data.phone}`;
+        } else {
+            const text = await response.text();
+            resultsDiv.textContent = text; // "Name not in phonebook"
+        }
+    } catch (err) {
+        resultsDiv.textContent = "Error: " + err.message;
+    }
+});
 
-// fucntion that checks if the textbox is empty or not and decides which AJAX request to send accordingly
-function sendAJAX() {
-	if (!textBox.value)
-		sendDisplayAllAJAX();
-	else
-		sendSearchAJAX(textBox.value);
+// DISPLAY ALL BUTTON CLICK
+document.getElementById("displayAllBtn").addEventListener("click", async function() {
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.textContent = "Loading all entries...";
 
-}
+    try {
+        const response = await fetch('/displayall');
+        const data = await response.json();
 
-// function that displays an error message received as a parameter as an alert pop-up
-function errorHandler(message) {
-	alert("Error: "+message);
-}
-
+        if (Array.isArray(data) && data.length > 0) {
+            let html = "<ul>";
+            data.forEach(entry => {
+                html += `<li><strong>${entry.name}</strong>: ${entry.phone}</li>`;
+            });
+            html += "</ul>";
+            resultsDiv.innerHTML = html;
+        } else {
+            resultsDiv.textContent = "No entries found.";
+        }
+    } catch (err) {
+        resultsDiv.textContent = "Error: " + err.message;
+    }
+});
